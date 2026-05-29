@@ -1,0 +1,8 @@
+# Cloud deployment — lightweight (~200 MB, no Ollama/Whisper models)
+-r requirements.txt
+
+groq==0.15.0
+sentence-transformers==3.3.1
+
+# Override: cloud mode uses Groq Whisper API, not local faster-whisper
+# (faster-whisper stays in base requirements but is unused when AI_PROVIDER=groq)

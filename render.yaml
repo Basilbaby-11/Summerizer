@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ai-chatbot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./data/chatbot.db
+      - key: FRONTEND_DIR
+        value: /frontend
+      # CORS is auto-set from RENDER_EXTERNAL_URL; override only if needed

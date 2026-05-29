@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.git/
+backend/venv/
+*.md
+!README.md
+setup_models.bat
