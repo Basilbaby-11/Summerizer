@@ -233,6 +233,22 @@ html, body {
 }
 .sidebar-toggle:hover { background: var(--bg-hover); }
 
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition), visibility var(--transition);
+  z-index: 90;
+}
+.sidebar-backdrop.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 .sidebar-section {
   flex: 1;
   overflow: hidden;
@@ -745,6 +761,7 @@ html, body {
   }
   .sidebar.open { transform: translateX(0); }
 
+  .sidebar-toggle { display: flex; }
   .mobile-menu-btn { display: flex; }
 
   .message-body { max-width: 90%; }

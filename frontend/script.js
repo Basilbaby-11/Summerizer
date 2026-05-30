@@ -44,6 +44,8 @@ const aiMode = $('#ai-mode');
 const pdfPanel = $('#pdf-panel');
 const loadingOverlay = $('#loading-overlay');
 const loadingText = $('#loading-text');
+const sidebar = $('#sidebar');
+const sidebarBackdrop = $('#sidebar-backdrop');
 
 // ── Utility Functions ─────────────────────────────────────────────────────────
 
@@ -696,11 +698,23 @@ $$('.quick-action').forEach((btn) => {
 });
 
 // Sidebar toggle (mobile)
-$('#mobile-menu-btn').addEventListener('click', () => {
-  $('#sidebar').classList.toggle('open');
-});
-$('#sidebar-toggle').addEventListener('click', () => {
-  $('#sidebar').classList.toggle('open');
+const toggleSidebar = () => {
+  sidebar.classList.toggle('open');
+  sidebarBackdrop.classList.toggle('visible');
+};
+
+const closeSidebar = () => {
+  sidebar.classList.remove('open');
+  sidebarBackdrop.classList.remove('visible');
+};
+
+$('#mobile-menu-btn').addEventListener('click', toggleSidebar);
+$('#sidebar-toggle').addEventListener('click', toggleSidebar);
+sidebarBackdrop.addEventListener('click', closeSidebar);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+    closeSidebar();
+  }
 });
 
 // ── Init ──────────────────────────────────────────────────────────────────────
